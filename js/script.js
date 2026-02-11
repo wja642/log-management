@@ -1,25 +1,38 @@
-let logs = JSON.parse(localStorage.getItem("logs")) || [];
+const logBox = document.getElementById("logOutput");
 
-function getTime() {
-  return new Date().toLocaleString();
+function addLog(level) {
+  const time = new Date().toLocaleString();
+
+  const messages = {
+    INFO: "Build completed successfully",
+    WARNING: "High memory usage detected",
+    ERROR: "Pipeline failed due to test error"
+  };
+
+  const log = `[${time}] ${level}: ${messages[level]}`;
+
+  // Show on UI
+  logBox.value += log + "\n";
+
+  // Save to browser storage (acts like logs)
+  saveLog(log);
 }
 
-function generateLog(level) {
-  const log = `${getTime()} - ${level} - Sample ${level} log generated`;
+function saveLog(log) {
+  let logs = JSON.parse(localStorage.getItem("ciLogs")) || [];
   logs.push(log);
-  localStorage.setItem("logs", JSON.stringify(logs));
-  displayLogs();
+  localStorage.setItem("ciLogs", JSON.stringify(logs));
 }
 
-function displayLogs() {
-  const output = document.getElementById("logOutput");
-  output.textContent = logs.join("\n") || "No logs yet...";
+function loadLogs() {
+  const logs = JSON.parse(localStorage.getItem("ciLogs")) || [];
+  logs.forEach(l => logBox.value += l + "\n");
 }
 
 function clearLogs() {
-  logs = [];
-  localStorage.removeItem("logs");
-  displayLogs();
+  localStorage.removeItem("ciLogs");
+  logBox.value = "";
 }
 
-displayLogs();
+// Load logs when page opens
+window.onload = loadLogs;
