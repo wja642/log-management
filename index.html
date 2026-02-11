@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CI Log Management Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <h2>CI Log Management Dashboard</h2>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h3>Pipeline Status</h3>
+    <p id="status" class="status success">✔ Running</p>
+  </div>
+
+  <div class="card">
+    <h3>Controls</h3>
+    <button onclick="generateLog('INFO')">Generate INFO</button>
+    <button onclick="generateLog('WARNING')">Generate WARNING</button>
+    <button onclick="generateLog('ERROR')">Generate ERROR</button>
+    <button onclick="clearLogs()">Clear Logs</button>
+  </div>
+
+  <div class="card logs">
+    <h3>Logs</h3>
+    <pre id="logOutput">No logs yet...</pre>
+  </div>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
